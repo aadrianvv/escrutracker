@@ -402,7 +402,12 @@ function renderAll() {
     }
   } else {
     els.liveDot.className = "live-dot sim";
-    els.livePillText.textContent = scheme === "2026" ? "Simulación 29-N" : `Histórico ${scheme}`;
+    els.livePillText.textContent =
+      state.mode === "sondeo_sigmados"
+        ? "Sondeo 20:00 · Sigma Dos"
+        : scheme === "2026" || scheme === "senate_2026"
+        ? "Simulación 29-N"
+        : `Histórico ${scheme}`;
   }
 
   // Inline playback, return-to-live, and backtest accuracy right on the hero scrutiny header!
@@ -595,14 +600,16 @@ function renderNationalTable(summary, scheme) {
   if (scheme === "senate_2026") {
     foot.textContent = hasReal
       ? `Escrutinio del Senado al ${fmtPct(summary.escrutado_pct, 1)} (${summary.units_counted}/${summary.units_total} circunscripciones). Total: 209 senadores electos (mayoría electa: 105).`
-      : "Prior 0% Senado: 209 senadores electos en 60 circunscripciones (47 prov., 11 islas, Ceuta y Melilla) con coaliciones oficiales 29-N (Senado de Progreso, PSOE–Més, UPN–PP, Sa Unió).";
+      : "Prior 0% Senado: 209 senadores electos en 60 circunscripciones (50% sondeo RTVE/Sigma Dos + 50% consenso preelectoral) con coaliciones oficiales 29-N.";
+  } else if (state.mode === "sondeo_sigmados") {
+    foot.textContent = "Sondeo a pie de urna RTVE / Sigma Dos (20:00): PP 131–136, PSOE 119–124, Vox 44–48, Frentes 15–16, ERC 9–10, Bildu 7–8, Adelante 4–5, Junts 4–5, PNV 2–3, BNG 2, CC 1.";
   } else {
     const rural = fmtPct(summary.bias?.rural_escrutado_pct, 1);
     const urban = fmtPct(summary.bias?.urban_escrutado_pct, 1);
     const notes = (summary.national?.prev_bloc_notes || []).join(" ");
     const lead = hasReal
       ? `Avance rural (<5k): ${rural} · urbano (>20k): ${urban}.`
-      : "Prior 0%: 5 fuentes al 20% (14 encuestadoras, Codex, Gemini, JP y Adelaide Review).";
+      : "Prior 0%: 50% sondeo RTVE / Sigma Dos (20:00) + 50% consenso preelectoral (5 fuentes).";
     foot.textContent = notes ? `${lead} ${notes}` : lead;
   }
 }
@@ -762,12 +769,14 @@ function connectLiveUpdates() {
 
 function populateModeSelect(meta) {
   const scenarios = meta.scenarios || [];
-  const sc29n = scenarios.filter((sc) => sc.group === "escenarios_29n" || (!sc.group && !sc.id.startsWith("backtest_")));
+  const scSondeos = scenarios.filter((sc) => sc.group === "sondeos" || sc.id.startsWith("sondeo_"));
+  const sc29n = scenarios.filter((sc) => sc.group === "escenarios_29n" || (!sc.group && !sc.id.startsWith("backtest_") && !sc.id.startsWith("sondeo_")));
   const scHist = scenarios.filter((sc) => sc.group === "backtests" || (!sc.group && sc.id.startsWith("backtest_")));
   const renderOpts = (arr) =>
     arr.map((sc) => `<option value="${escapeHtml(sc.id)}">${escapeHtml(sc.title || sc.label)}</option>`).join("");
   els.modeSelect.innerHTML = [
     `<option value="live">En directo · RTVE 29-N</option>`,
+    scSondeos.length ? `<optgroup label="Sondeo a pie de urna (20:00)">${renderOpts(scSondeos)}</optgroup>` : "",
     sc29n.length ? `<optgroup label="Escenarios 29-N">${renderOpts(sc29n)}</optgroup>` : "",
     scHist.length ? `<optgroup label="Backtests históricos">${renderOpts(scHist)}</optgroup>` : "",
   ].join("");
