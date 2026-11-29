@@ -405,6 +405,8 @@ function renderAll() {
     els.livePillText.textContent =
       state.mode === "sondeo_sigmados"
         ? "Sondeo 20:00 · Sigma Dos"
+        : state.mode === "sondeo_sociometrica"
+        ? "Sondeo 20:00 · SocioMétrica"
         : state.mode === "sondeo_ncreport"
         ? "Sondeo 20:00 · NC Report"
         : scheme === "2026" || scheme === "senate_2026"
@@ -602,9 +604,11 @@ function renderNationalTable(summary, scheme) {
   if (scheme === "senate_2026") {
     foot.textContent = hasReal
       ? `Escrutinio del Senado al ${fmtPct(summary.escrutado_pct, 1)} (${summary.units_counted}/${summary.units_total} circunscripciones). Total: 209 senadores electos (mayoría electa: 105).`
-      : "Prior 0% Senado: 209 senadores electos en 60 circunscripciones (45% Sigma Dos + 20% NC Report + 35% consenso previo) con coaliciones oficiales 29-N.";
+      : "Prior 0% Senado: 209 senadores electos en 60 circunscripciones (40% Sigma Dos + 20% SocioMétrica + 20% NC Report + 20% consenso previo) con coaliciones oficiales 29-N.";
   } else if (state.mode === "sondeo_sigmados") {
     foot.textContent = "Sondeo a pie de urna RTVE / Sigma Dos (20:00): PP 131–136, PSOE 119–124, Vox 44–48, Frentes 15–16, ERC 9–10, Bildu 7–8, Adelante 4–5, Junts 4–5, PNV 2–3, BNG 2, CC 1.";
+  } else if (state.mode === "sondeo_sociometrica") {
+    foot.textContent = "Panel electoral El Español / SocioMétrica (20:00): PP 137 (131–141), UPN–PP 2, PSOE 115 (111–120), Vox 53 (48–57), ERC 10–12, Bildu 7–8, FA 4–8, Adelante 3–5, Compromís 3–4, Junts 3–5, PNV 3–4, BNG 2, CC 1.";
   } else if (state.mode === "sondeo_ncreport") {
     foot.textContent = "Sondeo La Razón / NC Report (20:00): PP 130–134 (+2 UPN), Vox 64–67, PSOE 112–116, Frente Amplio 9–10, Compromís 2–3, Adelante 3, ERC 8–9, Bildu 7–8, Junts 5–6, PNV 3–4, BNG 2, CC 1.";
   } else {
@@ -613,7 +617,7 @@ function renderNationalTable(summary, scheme) {
     const notes = (summary.national?.prev_bloc_notes || []).join(" ");
     const lead = hasReal
       ? `Avance rural (<5k): ${rural} · urbano (>20k): ${urban}.`
-      : "Prior 0%: 45% Sigma Dos (RTVE) + 20% NC Report (La Razón) + 35% consenso preelectoral.";
+      : "Prior 0%: 40% Sigma Dos (RTVE) + 20% SocioMétrica (El Español) + 20% NC Report (La Razón) + 20% previas.";
     foot.textContent = notes ? `${lead} ${notes}` : lead;
   }
 }
