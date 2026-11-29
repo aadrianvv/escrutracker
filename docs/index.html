@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EscruTracker · Noche Electoral 29-N 2026</title>
+  <link rel="icon" type="image/svg+xml" href="./static/img/favicon.svg?v=19" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./static/css/styles.css?v=26" />
+  <meta name="electo-static-base" content="./data" />
+  <meta name="electo-live-base" content="https://raw.githubusercontent.com/aadrianvv/escrutracker/main/docs/data" />
+</head>
+<body>
+  <!-- CLEAN EDITORIAL MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <a href="./" class="brand-name">
+          <svg class="brand-logo" viewBox="0 0 36 36" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandFlameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.75" />
+                <stop offset="48%" stop-color="#f97316" stop-opacity="0.83" />
+                <stop offset="100%" stop-color="#dc2626" stop-opacity="0.9" />
+              </linearGradient>
+              <linearGradient id="brandFlameInner" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.75" />
+                <stop offset="100%" stop-color="#fde047" stop-opacity="0.9" />
+              </linearGradient>
+              <clipPath id="brandSeatClip">
+                <rect x="11" y="18.9" width="14" height="14" rx="2" />
+              </clipPath>
+            </defs>
+            <g transform="translate(2, -3.1)">
+              <path d="M 15.6 4.4 C 14.0 9.4 17.6 12.6 16.0 16.6 C 13.6 14.4 11.2 13.8 10.4 15.8 C 7.0 19.6 4.0 23.6 4.0 28.4 C 4.0 34.4 9.4 38.8 16.0 38.8 C 22.8 38.8 28.0 34.2 28.0 27.6 C 28.0 22.8 25.6 19.0 23.4 16.4 C 24.0 19.0 23.0 20.9 21.7 21.1 C 22.6 15.4 20.6 8.8 15.6 4.4 Z" fill="url(#brandFlameGrad)" />
+              <path d="M 16.0 13.4 C 19.0 17.4 22.0 21.6 22.0 27.6 C 22.0 32.0 19.4 35.0 16.0 35.0 C 12.6 35.0 10.0 32.0 10.0 27.6 C 10.0 22.0 13.2 17.6 16.0 13.4 Z" fill="url(#brandFlameInner)" />
+            </g>
+            <g clip-path="url(#brandSeatClip)">
+              <polygon points="11,32.9 11,18.9 25,18.9" fill="#187DC4" />
+              <polygon points="11,32.9 25,32.9 25,18.9" fill="#E61B2E" />
+              <line x1="11" y1="32.9" x2="25" y2="18.9" stroke="#ffffff" stroke-width="1.9" />
+            </g>
+            <rect x="11" y="18.9" width="14" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5" />
+          </svg>
+          <span>EscruTracker</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <div class="chamber-switch" id="chamberSwitch" role="tablist" aria-label="Seleccionar cámara">
+          <button type="button" class="ch-btn active" data-chamber="congreso" role="tab" aria-selected="true">Congreso</button>
+          <button type="button" class="ch-btn" data-chamber="senado" role="tab" aria-selected="false">Senado</button>
+        </div>
+        <span class="brand-edition" id="brandEdition">29-N 2026</span>
+      </div>
+
+      <div class="masthead-right">
+        <label class="sr-only" for="modeSelect">Fuente de datos</label>
+        <select id="modeSelect" class="mode-select">
+          <option value="live">En directo · RTVE 29-N</option>
+        </select>
+
+        <span class="live-status" id="livePill">
+          <span class="live-dot" id="liveDot"></span>
+          <span id="livePillText">Conectando…</span>
+        </span>
+
+        <button type="button" id="reloadPageBtn" class="reload-btn" title="Recargar la página para obtener los últimos datos" aria-label="Recargar página">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <polyline points="21 3 21 9 15 9" />
+          </svg>
+          <span>Recargar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- EDITORIAL HERO STRIP: ESCRUTINIO CON PUNTOS CLICKABLES + BARRA PP+VOX -->
+    <section class="hero-strip">
+      <div class="hero-scrutiny">
+        <div class="scrutiny-eyebrow-row">
+          <div class="eyebrow">
+            <span id="heroEyebrow">Escrutinio nacional</span>
+            <span class="dot-sep">·</span>
+            <span id="kpiClock" class="tnum">—</span>
+          </div>
+          <div class="scrutiny-actions">
+            <button id="playToggleBtn" class="play-inline-btn hidden">Reproducir</button>
+            <button id="returnLiveBtn" class="link-inline-btn hidden">Volver al directo</button>
+            <span id="accuracyBadge" class="accuracy-chip hidden"></span>
+          </div>
+        </div>
+        <div class="scrutiny-row">
+          <span class="scrutiny-pct tnum" id="kpiEscrutado">0,0%</span>
+          <div class="scrutiny-meta">
+            <div class="scrutiny-bar-interactive" id="scrutinyBarInteractive" role="group" aria-label="Línea de olas de escrutinio">
+              <div class="scrutiny-bar-track">
+                <div class="scrutiny-bar-live-edge" id="kpiEscrLiveEdge" style="width:0%"></div>
+                <div class="scrutiny-bar-fill" id="kpiEscrBar" style="width:0%"></div>
+              </div>
+              <div class="scrutiny-dots-layer" id="scrutinyDotsLayer"></div>
+              <div class="scrutiny-dot-tooltip hidden" id="scrutinyDotTooltip"></div>
+            </div>
+            <div class="scrutiny-detail-row">
+              <span class="scrutiny-detail" id="kpiUnitsCount">0 / 8.217 unidades territoriales</span>
+              <span class="scrutiny-waves-hint tnum" id="kpiWavesHint"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PP + VOX MAJORITY BAR WITH CONFIDENCE INTERVAL & PROBABILITY -->
+      <div class="hero-majority" id="majorityGaugeWrap">
+        <div class="maj-top-row">
+          <div>
+            <div class="eyebrow" id="majGaugeEyebrow">Mayoría PP + Vox <span class="muted-soft">(incl. UPN–PP)</span></div>
+            <div class="maj-headline" id="majGaugeHeadline">
+              <strong class="tnum" id="majCentralVal">—</strong>
+              <span class="maj-ci tnum" id="majCiText">intervalo 80%: —</span>
+            </div>
+          </div>
+          <div class="maj-prob-block">
+            <div class="maj-prob-num tnum" id="majProbNum">—</div>
+            <div class="maj-prob-cap" id="majProbCap">opción de ≥176</div>
+          </div>
+        </div>
+        <svg id="majGaugeSvg" class="maj-gauge-svg" viewBox="0 0 540 44" role="img" aria-label="Barra de intervalo de confianza y probabilidad de mayoría PP más Vox"></svg>
+      </div>
+    </section>
+
+    <!-- PRIMARY STAGE: OPEN, UNBOXED 350-SEAT MAP + CLEAN EDITORIAL SIDE COLUMN -->
+    <section class="stage-grid">
+      <!-- LEFT: THE MAP (CENTERPIECE, DIRECTLY ON THE PAGE) -->
+      <div class="map-stage">
+        <div class="map-toolbar">
+          <div class="underline-tabs" id="mapModeSegmented" role="tablist">
+            <button class="utab active" data-map-mode="en_lucha">En lucha</button>
+            <button class="utab" data-map-mode="pred">Predicción</button>
+            <button class="utab" data-map-mode="real">Escrutinio actual</button>
+            <button class="utab" data-map-mode="diff">Pred. vs Actual</button>
+          </div>
+
+          <div class="map-toolbar-right">
+            <span class="map-note" id="mapKeyBar"></span>
+            <input id="provQuickSearch" type="search" placeholder="Buscar provincia…" list="provDatalist" class="search-minimal" />
+            <datalist id="provDatalist"></datalist>
+          </div>
+        </div>
+
+        <div class="cartogram-wrap" id="cartogramWrap">
+          <svg id="cartogramSvg" class="cartogram-svg" viewBox="0 0 1120 660" role="img" aria-label="Mapa de los 350 escaños del Congreso por provincia"></svg>
+          <div id="mapTooltip" class="floating-tooltip hidden"></div>
+        </div>
+
+        <div class="map-legend" id="mapLegend"></div>
+      </div>
+
+      <!-- RIGHT: CLEAN TYPOGRAPHIC NATIONAL RESULTS -->
+      <aside class="side-rail">
+        <div class="rail-head">
+          <h2 class="rail-title">Resultados</h2>
+          <span class="rail-legend-hint"><strong>Predicción en negrita</strong> <span class="v-sep">/</span> Escrutinio actual en texto fino</span>
+        </div>
+
+        <div class="side-panel" id="panel-results">
+          <table class="ed-table" id="nationalTable">
+            <thead>
+              <tr>
+                <th>Candidatura</th>
+                <th class="dual-th" title="Negrita: predicción · Fino: escrutinio actual">Predic. / Actual</th>
+                <th class="num">P10–90</th>
+                <th class="dual-th" id="natDeltaSeatsHead" title="Variación escaños vs elección anterior (negrita: pred. · fino: actual)">Δ23J</th>
+                <th class="dual-th" title="Negrita: % estimado · Fino: % voto actual">% est. / % voto</th>
+                <th class="dual-th" id="natDeltaPctHead" title="Variación % voto vs elección anterior (negrita: pred. · fino: actual)">Δ%</th>
+              </tr>
+            </thead>
+            <tbody id="nationalTableBody"></tbody>
+          </table>
+          <div class="rail-footnote" id="railFootnote"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SECTION 2: HEMICICLO DEL CONGRESO -->
+    <section class="ed-section" id="hemicycleSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Hemiciclo</h2>
+          <p class="section-sub" id="hemiSub">Distribución de los 350 escaños del Congreso de los Diputados. Mayoría absoluta en <strong>176</strong>.</p>
+        </div>
+        <div class="pill-switch" id="hemiModeSeg">
+          <button class="ps-btn active" data-hemi-mode="pred">Predicción</button>
+          <button class="ps-btn" data-hemi-mode="real">Actual</button>
+        </div>
+      </div>
+      <div class="hemicycle-stage">
+        <div class="hemicycle-wrap">
+          <svg id="hemicycleSvg" viewBox="-260 -15 520 272" class="hemicycle-svg"></svg>
+          <div id="hemiTooltip" class="floating-tooltip hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PACTÓMETRO MONTE CARLO -->
+    <section class="ed-section" id="pactometroSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Pactómetro</h2>
+          <p class="section-sub" id="pactSub">Combina candidaturas para calcular su suma y la probabilidad Monte Carlo de alcanzar 176 escaños.</p>
+        </div>
+      </div>
+      <div class="pact-stack">
+        <div class="pact-selector-block">
+          <div class="party-pills-wrap" id="pactPartyPills"></div>
+          <button type="button" class="preset-btn pact-clear-btn" id="pactClearBtn">Limpiar</button>
+        </div>
+
+        <div class="pact-readout">
+          <div class="pact-readout-top">
+            <div>
+              <div class="eyebrow">Suma del pacto</div>
+              <div class="pact-big tnum" id="pactSumBig">0 <span class="muted">/ 176</span></div>
+            </div>
+            <div class="pact-prob-right">
+              <div class="eyebrow" id="pactProbHead">Prob. ≥ 176</div>
+              <div class="pact-prob tnum" id="pactProbBig">0%</div>
+            </div>
+          </div>
+          <div class="pact-bar-track">
+            <div class="pact-bar-fill" id="pactBarFill" style="width:0%"></div>
+            <div class="pact-bar-176"><span id="pactBarThreshold">176</span></div>
+          </div>
+          <div class="muted small tnum" id="pactMetaLine">Selecciona partidos arriba</div>
+          <svg id="pactHistSvg" class="pact-hist-svg" viewBox="0 0 880 128"></svg>
+        </div>
+
+        <div class="pact-blocs-block">
+          <div class="sub-label">Bloques habituales</div>
+          <div class="majorities-list" id="majoritiesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: EVOLUTION TIMELINE (FULL-WIDTH CLEAN EDITORIAL CHART) -->
+    <section class="ed-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Evolución durante la noche</h2>
+          <p class="section-sub">Líneas continuas con banda P10–P90: predicción. Líneas discontinuas: escrutinio actual recibido. Pulsa cualquier tramo para volver a ese instante.</p>
+        </div>
+      </div>
+      <div class="chart-wrap">
+        <svg id="timelineSvg" class="timeline-svg" viewBox="0 0 1120 285"></svg>
+      </div>
+    </section>
+
+    <!-- SECTION 3: TWO OPEN COLUMNS — DUELS + BIAS DIAGNOSTICS -->
+    <section class="ed-section two-col-section" id="duelsSection">
+      <div class="col-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Escaños más disputados</h2>
+            <p class="section-sub" id="duelsSub">Duelos con mayor incertidumbre en el reparto D'Hondt. Pulsa cualquiera para abrir la provincia.</p>
+          </div>
+          <span class="count-tag tnum" id="duelsBadge">0</span>
+        </div>
+        <div class="duels-list" id="duelsRadarList"></div>
+      </div>
+
+      <div class="col-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Qué falta por escrutar</h2>
+            <p class="section-sub">Composición territorial del recuento y grandes plazas pendientes.</p>
+          </div>
+        </div>
+        <p class="narrative-lead" id="biasNarrative">Cargando diagnóstico…</p>
+        <div class="urban-bars" id="urbanBars"></div>
+        <div class="sub-label mt-18" id="pendingSubLabel">Mayores municipios y distritos pendientes</div>
+        <div class="pending-list" id="pendingPlacesList"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ALL CIRCS -->
+    <section class="ed-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="provsTitle">Las 52 circunscripciones</h2>
+          <p class="section-sub" id="provsSub">Pulsa en cualquier provincia para consultar la carrera por el último escaño (actual y predicha) y el desglose municipal.</p>
+        </div>
+        <select id="provSortSelect" class="select-minimal">
+          <option value="tight">Más disputadas primero</option>
+          <option value="seats">Más escaños</option>
+          <option value="escr_asc">Menor % escrutado</option>
+          <option value="escr_desc">Mayor % escrutado</option>
+          <option value="name">Orden alfabético</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table class="ed-table prov-table">
+          <thead>
+            <tr>
+              <th>Provincia</th>
+              <th>Comunidad</th>
+              <th class="num">Escaños</th>
+              <th class="num">Escrutado</th>
+              <th>Reparto predicho</th>
+              <th class="num">Margen último escaño</th>
+            </tr>
+          </thead>
+          <tbody id="provincesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUIET METHODOLOGY & MODEL BREAKDOWN -->
+    <section class="ed-section methodology-section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Desglose de modelos y nota técnica</h2>
+          <p class="section-sub" id="computeMetaLine">Ensemble de 5 modelos sobre 8.217 municipios y distritos urbanos + 4.000 simulaciones Monte Carlo correlacionadas.</p>
+        </div>
+      </div>
+      <div class="models-strip" id="modelsCards"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span id="footerLaw"><strong>EscruTracker</strong> · Feed JSON directo de RTVE · Ley D'Hondt exacta (LOREG art. 163, barrera 3% sobre voto válido).</span>
+      <span id="footerStamp" class="tnum muted"></span>
+    </div>
+  </footer>
+
+  <!-- PROVINCE DEEP-DIVE MODAL (CLEAN DAYLIGHT EDITORIAL) -->
+  <div id="provinceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-nav">
+            <button id="pmPrevBtn" class="icon-btn" title="Provincia anterior" aria-label="Provincia anterior">←</button>
+            <select id="pmProvSelect" class="select-minimal"></select>
+            <button id="pmNextBtn" class="icon-btn" title="Provincia siguiente" aria-label="Provincia siguiente">→</button>
+          </div>
+          <div>
+            <h2 id="pmTitle" class="modal-title">Madrid</h2>
+            <div id="pmMeta" class="modal-meta">—</div>
+          </div>
+        </div>
+        <button id="pmCloseBtn" class="icon-btn" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modal-body" id="pmBody">
+        <div class="pm-summary-strip" id="pmKpiStrip"></div>
+
+        <!-- MOST PROBABLE MONTE CARLO ALLOCATIONS -->
+        <section class="pm-scenarios-section">
+          <div class="sub-label">Repartos más probables (Monte Carlo)</div>
+          <div id="pmScenarios" class="pm-scenarios-grid"></div>
+        </section>
+
+        <!-- UNIFIED 60/40 MUNICIPALITIES MAP + SELECTED MUNICIPALITY BREAKDOWN -->
+        <section class="pm-units-section">
+          <div class="pm-units-head">
+            <div class="pm-units-title-row">
+              <span class="sub-label" style="margin:0">Mapa municipal</span>
+              <span class="muted small">· Pulsa cualquier municipio para ver sus votos</span>
+            </div>
+            <div class="pm-units-controls">
+              <div class="pill-switch" id="pmMapModeSeg">
+                <button class="ps-btn active" data-mm="real">Actual</button>
+                <button class="ps-btn" data-mm="pred">Predicción</button>
+              </div>
+              <input id="pmUnitSearch" type="search" class="search-minimal" style="min-width:195px" list="pmUnitDatalist" placeholder="Buscar municipio o distrito…" />
+              <datalist id="pmUnitDatalist"></datalist>
+            </div>
+          </div>
+
+          <div class="pm-mun-unified">
+            <div class="pm-mun-map-pane">
+              <div class="pm-mun-map-wrap">
+                <svg id="pmMunMapSvg" class="pm-mun-map-svg" viewBox="0 0 600 400" role="img" aria-label="Mapa municipal de la provincia"></svg>
+                <div id="pmMunTooltip" class="floating-tooltip hidden"></div>
+              </div>
+              <div class="pm-mun-legend" id="pmMunLegend"></div>
+            </div>
+            <div class="pm-mun-detail-pane" id="pmMunDetail"></div>
+          </div>
+        </section>
+
+        <!-- SIDE-BY-SIDE LAST SEAT RACE -->
+        <section class="pm-races-grid">
+          <div class="race-col">
+            <div class="race-col-head">
+              <span class="race-kicker">Escrutinio actual</span>
+              <h3>Carrera por el último escaño</h3>
+            </div>
+            <div id="pmRaceReal"></div>
+          </div>
+
+          <div class="race-col race-col-pred">
+            <div class="race-col-head">
+              <span class="race-kicker race-kicker-accent">Predicción</span>
+              <h3>Carrera por el último escaño</h3>
+            </div>
+            <div id="pmRacePred"></div>
+          </div>
+        </section>
+
+        <!-- PARTIES TABLE + MONTE CARLO SCENARIOS -->
+        <section class="pm-mid-grid">
+          <div>
+            <div class="sub-label">Candidaturas · Predicción frente a escrutinio actual</div>
+            <div class="table-scroll">
+              <table class="ed-table">
+                <thead>
+                  <tr>
+                    <th>Candidatura</th>
+                    <th class="dual-th" title="Negrita: predicción · Fino: escrutinio actual">Predic. / Actual</th>
+                    <th class="num">P10–90</th>
+                    <th class="dual-th" id="pmDeltaSeatsHead" title="Variación de escaños (negrita: pred. · fino: actual)">Δ23J</th>
+                    <th class="dual-th" title="Negrita: % estimado · Fino: % voto actual">% est. / % voto</th>
+                    <th class="dual-th" title="Variación % voto (negrita: pred. · fino: actual)">Δ%</th>
+                    <th class="num">Votos</th>
+                  </tr>
+                </thead>
+                <tbody id="pmPartiesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <div class="sub-label">Avance por tamaño urbano</div>
+            <div id="pmUrbanBins" class="urban-bars"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./static/js/app.js?v=26"></script>
+</body>
+</html>

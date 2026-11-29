@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="favFlameGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.82" />
+      <stop offset="48%" stop-color="#f97316" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#dc2626" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="favFlameInner" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#fde047" stop-opacity="0.95" />
+    </linearGradient>
+    <clipPath id="favSeatClip">
+      <rect x="11" y="18.9" width="14" height="14" rx="2" />
+    </clipPath>
+  </defs>
+  <g transform="translate(2, -3.1)">
+    <path d="M 15.6 4.4 C 14.0 9.4 17.6 12.6 16.0 16.6 C 13.6 14.4 11.2 13.8 10.4 15.8 C 7.0 19.6 4.0 23.6 4.0 28.4 C 4.0 34.4 9.4 38.8 16.0 38.8 C 22.8 38.8 28.0 34.2 28.0 27.6 C 28.0 22.8 25.6 19.0 23.4 16.4 C 24.0 19.0 23.0 20.9 21.7 21.1 C 22.6 15.4 20.6 8.8 15.6 4.4 Z" fill="url(#favFlameGrad)" />
+    <path d="M 16.0 13.4 C 19.0 17.4 22.0 21.6 22.0 27.6 C 22.0 32.0 19.4 35.0 16.0 35.0 C 12.6 35.0 10.0 32.0 10.0 27.6 C 10.0 22.0 13.2 17.6 16.0 13.4 Z" fill="url(#favFlameInner)" />
+  </g>
+  <g clip-path="url(#favSeatClip)">
+    <polygon points="11,32.9 11,18.9 25,18.9" fill="#187DC4" />
+    <polygon points="11,32.9 25,32.9 25,18.9" fill="#E61B2E" />
+    <line x1="11" y1="32.9" x2="25" y2="18.9" stroke="#ffffff" stroke-width="1.9" />
+  </g>
+  <rect x="11" y="18.9" width="14" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="1.5" />
+</svg>

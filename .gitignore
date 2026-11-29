@@ -1,0 +1,4 @@
+# Publicación estática de EscruTracker en GitHub Pages: solo se sube `docs/`
+/*
+!.gitignore
+!docs/
